@@ -752,7 +752,7 @@ CURLcode Curl_pretransfer(struct Curl_easy *data)
  	 * still pending (a follow or auth retry that failed). This is a new
  	 * transfer, so drop those readers now instead of letting a later upload
  	 * read from them. */
- 	ata->req.rewind_read = FALSE;
+ 	data->req.rewind_read = FALSE;
  	Curl_client_reset(data);
   Curl_headers_cleanup(data);
   return result;
