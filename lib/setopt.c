@@ -973,6 +973,10 @@ CURLcode Curl_vsetopt(struct Curl_easy *data, CURLoption option, va_list param)
      * Set a list with HTTP headers to use (or replace internals with)
      */
     data->set.headers = va_arg(param, struct curl_slist *);
+#ifndef CURL_DISABLE_MIME
+    if(data->set.mimepost.kind != MIMEKIND_NONE)
+      curl_mime_headers(&data->set.mimepost, NULL, 0);
+#endif
     break;
 # endif
 
